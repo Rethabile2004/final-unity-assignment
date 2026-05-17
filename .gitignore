@@ -1,0 +1,74 @@
+# This .gitignore file should be placed at the root of your Unity project directory
+# Get latest from: https://github.com/github/gitignore/blob/main/Unity.gitignore
+
+# Unity generated folders
+/[Ll]ibrary/
+ /[Tt]emp/
+ /[Oo]bj/
+ /[Bb]uild/
+ /[Bb]uilds/
+ /[Ll]ogs/
+ /[Uu]ser[Ss]ettings/
+ .utmp/
+
+# Memory and recordings (can be huge)
+ /[Mm]emoryCaptures/
+ /[Rr]ecordings/
+
+# Logs and crashes
+*.log
+sysinfo.txt
+mono_crash.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Visual Studio / Rider
+.vs/
+*.DotSettings.user
+.consulo/
+
+# Project files that should usually NOT be committed
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+
+# Unity meta files should generally be kept (except when asset is ignored)
+!/[Aa]ssets/**/*.meta
+
+# Asset Store
+/[Aa]ssets/AssetStoreTools*
+
+# Builds and packages
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Addressables
+/ServerData
+/[Aa]ssets/StreamingAssets/aa*
+/[Aa]ssets/AddressableAssetsData/*
+/[Aa]ssets/Addressables_Temp*
+
+# Visual Scripting
+/[Aa]ssets/Unity.VisualScripting.Generated/
+
+# Test scenes
+/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Ignore these if they appear
+ExportedObj/
