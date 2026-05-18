@@ -24,7 +24,26 @@ public class LevelManager : MonoBehaviour
         else
             SceneManager.LoadScene(nextIndex);
     }
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
 
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // find the global light and adjust per level
+        var globalLight = FindObjectOfType<UnityEngine.Rendering.Universal.Light2D>();
+        if (globalLight == null) return;
+
+        if (scene.buildIndex == 1) globalLight.intensity = 0.6f;  // Level 1 bright
+        if (scene.buildIndex == 2) globalLight.intensity = 0.2f;  // Level 2 dark
+        if (scene.buildIndex == 3) globalLight.intensity = 0.1f;  // Level 3 very dark
+    }
     public void LoadLevel(int index)
     {
         Time.timeScale = 1f;

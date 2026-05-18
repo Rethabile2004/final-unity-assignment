@@ -69,16 +69,15 @@ public class UIManager : MonoBehaviour
     {
         gameOverPanel.SetActive(false);
         winPanel.SetActive(true);
-        //Time.timeScale = 0f;
+        Time.timeScale = 0f;
 
-        // update win panel text based on current level
         TMP_Text winText = winPanel.GetComponentInChildren<TMP_Text>();
-        int currentLevel = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        int currentLevel = SceneManager.GetActiveScene().buildIndex;
 
-        if (currentLevel == 3)  // last level
-            winText.text = "You Win!";
+        if (currentLevel == 3)
+            winText.text = "YOU BEAT THE GAME!";
         else
-            winText.text = "Level Complete!";
+            winText.text = "Level Complete! -->";
     }
 
     private IEnumerator PunchScale(Transform target)
