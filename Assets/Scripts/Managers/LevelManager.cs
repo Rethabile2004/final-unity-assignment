@@ -26,23 +26,26 @@ public class LevelManager : MonoBehaviour
     }
     void OnEnable()
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDisable()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
     {
-        // find the global light and adjust per level
+        // update music for new level
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayMusicForCurrentLevel();
+
+        // adjust global light per level
         var globalLight = FindObjectOfType<UnityEngine.Rendering.Universal.Light2D>();
         if (globalLight == null) return;
-
-        if (scene.buildIndex == 1) globalLight.intensity = 0.6f;  // Level 1 bright
-        if (scene.buildIndex == 2) globalLight.intensity = 0.2f;  // Level 2 dark
-        if (scene.buildIndex == 3) globalLight.intensity = 0.1f;  // Level 3 very dark
+        if (scene.buildIndex == 1) globalLight.intensity = 0.6f;
+        if (scene.buildIndex == 2) globalLight.intensity = 0.2f;
+        if (scene.buildIndex == 3) globalLight.intensity = 0.1f;
     }
     public void LoadLevel(int index)
     {
