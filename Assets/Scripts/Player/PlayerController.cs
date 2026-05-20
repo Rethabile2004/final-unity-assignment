@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+
 // RE Siase Student Number: 222052986
 // Game Mechanic: Handles player movement, jumping (double jump), ground check, and animations
 // How to play: right and left arrows to move, press space bar for jumping, and for double jump press and hold the space bar
+
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
@@ -36,6 +38,16 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
         am = AudioManager.Instance;
+
+        // Safety check: make sure gravity is on
+        if (rb.gravityScale == 0f)
+        {
+            rb.gravityScale = 3f;
+            Debug.LogWarning("PlayerController: gravityScale was 0, set to 3. Fix this in the Inspector.");
+        }
+
+        // Kill any upward velocity the player might spawn with
+        rb.linearVelocity = Vector2.zero;
     }
 
     private void Update()
@@ -64,7 +76,7 @@ public class PlayerController : MonoBehaviour
                 StartCoroutine(DoubleJumpAnim());
         }
 
-        // dash on Left Shift
+        // Dash on Left Shift
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame && canDash && !isDashing)
             StartCoroutine(Dash());
 
@@ -79,7 +91,9 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isDashing) return;  // don't override velocity during dash
+        if (isDashing) return;
+
+        // Only override X velocity — let gravity handle Y naturally
         rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, rb.linearVelocity.y);
     }
 
@@ -88,11 +102,10 @@ public class PlayerController : MonoBehaviour
         isDashing = true;
         canDash = false;
 
-        // dash in facing direction
         float direction = transform.localScale.x > 0 ? 1f : -1f;
         rb.linearVelocity = new Vector2(direction * dashForce, rb.linearVelocity.y);
 
-        sr.color = new Color(0.5f, 0.5f, 1f, 0.7f);  // blue tint during dash
+        sr.color = new Color(0.5f, 0.5f, 1f, 0.7f);
 
         yield return new WaitForSeconds(0.2f);
 
